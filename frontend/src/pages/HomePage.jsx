@@ -140,11 +140,19 @@ export default function HomePage() {
               <Link key={item._id} to={`/items/${item._id}`} className="group flex flex-col overflow-hidden rounded-md border border-zinc-800 bg-zinc-900/60 hover:border-zinc-600 transition">
                 <div className="relative h-44 w-full overflow-hidden bg-zinc-900">
                   {/* Bug F01: Missing fallback image when item.imageUrl is empty. */}
-                  <img
-                    src={resolveMediaUrl(item.imageUrl)}
-                    alt={item.title}
-                    className="h-full w-full object-cover group-hover:scale-105 transition duration-300"
-                  />
+		<img
+		  src={
+		    item.imageUrl
+		      ? resolveMediaUrl(item.imageUrl)
+		      : "/images/placeholder.png"
+		  }
+		  alt={item.title}
+		  onError={(e) => {
+		    e.currentTarget.onerror = null;
+		    e.currentTarget.src = "/images/placeholder.png";
+		  }}
+		  className="h-full w-full object-cover group-hover:scale-105 transition duration-300"
+		/>
                   <span className="absolute left-3 top-3 rounded-sm bg-black/75 px-2 py-0.5 text-[11px] font-medium text-zinc-200">{item.category}</span>
                   {item.capacity === 0 && <span className="absolute right-3 top-3 rounded-sm bg-amber-600 px-2 py-0.5 text-[11px] font-semibold text-white">Waitlist / 0 Left</span>}
                 </div>
