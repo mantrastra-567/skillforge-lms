@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Form</title>
+</head>
+<body>
+
+    <h2>Sign In</h2>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter Password"
+    >
+
+    <button
+        type="button"
+        id="togglePassword"
+        aria-label="Show password"
+        aria-pressed="false"
+    >
+    </button>
+
+    <script>
+        const password = document.getElementById("password");
+        const toggle = document.getElementById("togglePassword");
+
+        toggle.addEventListener("click", function () {
+
+            if (password.type === "password") {
+                password.type = "text";
+                toggle.setAttribute("aria-label", "Hide password");
+                toggle.setAttribute("aria-pressed", "true");
+            }
+            else {
+                password.type = "password";
+                toggle.setAttribute("aria-label", "Show password");
+                toggle.setAttribute("aria-pressed", "false");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
